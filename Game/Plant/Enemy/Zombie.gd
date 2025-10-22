@@ -24,7 +24,7 @@ func _ready():
 	call_deferred("actor_setup")
 	
 func set_movement_target(movement_target : Vector2):
-	navigation_agent.set_target_location(movement_target)
+	navigation_agent.target_position = movement_target
 
 func actor_setup():
 	# wait for the first physics frame so the NavigationServer can sync
@@ -40,7 +40,7 @@ func _physics_process(_delta):
 	set_movement_target(player.global_position)
 	
 	var current_agent_position : Vector2 = global_transform.origin
-	var next_path_position : Vector2 = navigation_agent.get_next_location()
+	var next_path_position : Vector2 = navigation_agent.get_next_path_position()
 
 	var new_velocity : Vector2 = next_path_position - current_agent_position
 	velocity = new_velocity.normalized() * MOVEMENT_SPEED

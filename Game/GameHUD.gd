@@ -22,7 +22,6 @@ func set_time_remaining(seconds: float):
 	#$VBoxContainer/TimeRemaining.text = "Time Remaining " + seconds_to_output(seconds)
 	
 func seconds_to_output(seconds: int):
-	@warning_ignore(integer_division)
 	var minutes = int(seconds / 60)
 	var seconds_after = seconds % 60
 	
